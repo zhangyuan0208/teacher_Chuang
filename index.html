@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>資管四甲謝師宴邀請函</title>
+    <style>
+        :root {
+            --primary-color: #5d4037; /* 深咖啡色，更適合標楷體的莊重感 */
+            --bg-color: #fdfaf5;      
+            --card-bg: #ffffff;
+            /* 設定字型：優先使用 Times New Roman，中文字則會自動跳到標楷體 */
+            --main-font: "Times New Roman", "標楷體", "DFKai-SB", serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: var(--main-font);
+            overflow: hidden;
+        }
+
+        /* 卡片容器 */
+        .card-container {
+            width: 360px;
+            height: 520px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card.is-open {
+            transform: rotateY(-180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            border: 2px solid #d4af37; /* 金色邊框增加質感 */
+        }
+
+        /* 封面 */
+        .card-front {
+            background-color: var(--primary-color);
+            color: #f4e4bc; /* 淺米色文字 */
+            z-index: 2;
+        }
+
+        .card-front h1 {
+            font-size: 42px;
+            letter-spacing: 12px;
+            margin: 10px 0;
+            writing-mode: vertical-rl; /* 標楷體配直書非常有味道 */
+            text-orientation: upright;
+            border: 1px solid #f4e4bc;
+            padding: 20px 10px;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: 40px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            animation: fadeInOut 2s infinite;
+        }
+
+        /* 內頁 */
+        .card-back {
+            background-color: var(--card-bg);
+            transform: rotateY(180deg);
+            padding: 45px;
+            box-sizing: border-box;
+            color: #222;
+            justify-content: flex-start;
+        }
+
+        .content-title {
+            font-size: 26px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        .invitee {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+
+        .content-body {
+            line-height: 2;
+            font-size: 18px;
+            text-indent: 2em; /* 首行縮排 */
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .info-section {
+            width: 100%;
+            font-size: 15px;
+            border-top: 1px dashed #ccc;
+            padding-top: 20px;
+        }
+
+        .info-item {
+            margin-bottom: 8px;
+            display: flex;
+        }
+
+        .info-label {
+            font-weight: bold;
+            min-width: 60px;
+        }
+
+        .footer {
+            margin-top: auto;
+            align-self: flex-end;
+            text-align: right;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" onclick="openCard()">
+        <div class="card" id="card">
+            <div class="card-face card-front">
+                <h1>謝師宴</h1>
+                <p style="letter-spacing: 4px; font-style: italic;">INVITATION 2026</p>
+                <div class="click-hint">請點擊開啟</div>
+            </div>
+
+            <div class="card-face card-back">
+                <div class="content-title">謝師宴邀請函</div>
+                
+                <div class="invitee">敬邀 莊清智教授 蒞臨</div>
+                
+                <div class="content-body">
+                    感謝您一路以來的教導與關懷，在我們大學生活即將畫下句點之際，資管四甲全體同學誠摯邀請您撥冗出席謝師宴，與我們一同共享這份溫馨時刻。
+                </div>
+
+                <div class="info-section">
+                    <div class="info-item">
+                        <span class="info-label">時間｜</span>
+                        <span>2026 年 5 月 16 日 (Sat) 18:00</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">地點｜</span>
+                        <span>西堤牛排 屏東自由店</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">地址｜</span>
+                        <span style="font-size: 13px;">900 屏東縣屏東市自由路 595 號</span>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    資管四甲全體同學 敬邀
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            const card = document.getElementById('card');
+            card.classList.toggle('is-open');
+        }
+    </script>
+</body>
+</html>
